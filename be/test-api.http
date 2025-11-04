@@ -1,0 +1,108 @@
+### Social Media API Tests
+
+### 1. Đăng ký tài khoản
+POST http://localhost:3000/api/v1/development/auth/register
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "username": "testuser",
+  "password": "password123",
+  "firstName": "Test",
+  "lastName": "User"
+}
+
+### 2. Đăng nhập
+POST http://localhost:3000/api/v1/development/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "password123"
+}
+
+### 3. Lấy profile (cần token)
+GET http://localhost:3000/api/v1/development/users/profile
+Authorization: Bearer {{authToken}}
+
+### 4. Cập nhật profile
+PUT http://localhost:3000/api/v1/development/users/profile
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "firstName": "Updated",
+  "lastName": "Name",
+  "bio": "This is my updated bio"
+}
+
+### 5. Tạo bài viết mới
+POST http://localhost:3000/api/v1/development/posts
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "title": "Bài viết test đầu tiên",
+  "content": "Đây là nội dung bài viết test. Chia sẻ về kinh nghiệm học lập trình.",
+  "tags": ["programming", "typescript"]
+}
+
+### 6. Lấy danh sách bài viết
+GET http://localhost:3000/api/v1/development/posts?page=1&limit=10
+
+### 7. Lấy chi tiết bài viết
+GET http://localhost:3000/api/v1/development/posts/{{postId}}
+
+### 8. Like bài viết
+POST http://localhost:3000/api/v1/development/posts/{{postId}}/like
+Authorization: Bearer {{authToken}}
+
+### 9. Thêm comment
+POST http://localhost:3000/api/v1/development/posts/{{postId}}/comments
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "content": "Bài viết rất hay! Cảm ơn bạn đã chia sẻ."
+}
+
+### 10. Lấy comments của bài viết
+GET http://localhost:3000/api/v1/development/posts/{{postId}}/comments?page=1&limit=10
+
+### 11. Tìm kiếm người dùng
+GET http://localhost:3000/api/v1/development/users?search=test&page=1&limit=10
+
+### 12. Follow người dùng
+POST http://localhost:3000/api/v1/development/users/{{userId}}/follow
+Authorization: Bearer {{authToken}}
+
+### 13. Lấy danh sách followers
+GET http://localhost:3000/api/v1/development/users/{{userId}}/followers?page=1&limit=10
+
+### 14. Lấy danh sách following
+GET http://localhost:3000/api/v1/development/users/{{userId}}/following?page=1&limit=10
+
+### 15. Lấy bài viết của user
+GET http://localhost:3000/api/v1/development/users/{{userId}}/posts?page=1&limit=10
+
+### 16. Refresh token
+POST http://localhost:3000/api/v1/development/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{refreshToken}}"
+}
+
+### 17. Đăng xuất
+POST http://localhost:3000/api/v1/development/auth/logout
+Authorization: Bearer {{authToken}}
+
+### Test với seed data
+### Đăng nhập với user có sẵn
+POST http://localhost:3000/api/v1/development/auth/login
+Content-Type: application/json
+
+{
+  "email": "user1@example.com",
+  "password": "password123"
+}

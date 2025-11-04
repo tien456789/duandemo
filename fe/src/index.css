@@ -1,0 +1,530 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CSS Variables for theme colors */
+:root {
+  /* Layout colors */
+  --color-layout-bg: #ffffff;
+  --color-main-bg: #eef1f3;
+  --color-text-primary: #000000;
+  --color-text-secondary: #313639;
+  --color-text-time: #5f686e;
+  --color-text-user: #000000;
+  --color-text-tab: #576f76;
+  --color-text-sidebar: #21272a;
+  --color-text-sidebar-active: #000000;
+  --color-text-icon: #181c1f;
+  --color-text-search: #333d42;
+  --color-text-search-user: #5c6c74;
+  --color-bg-detail-post: #f8fafd;
+  --color-text-detail-post: #456a8a;
+  --color-text-detail-post-title: #22374a;
+  --color-bg-detail-post-popup: #f1f5fb;
+  --color-bg-user-detail: #f6f8f9;
+  --color-text-user-detail: #181c1f;
+  /* Tab colors */
+  --color-tab-hover: #f6f8f9;
+  --color-tab-active: #e5ebee;
+  --color-tab-hover-dark: #e5ebee;
+  --color-tab-popular: #f6f8f9;
+  --color-tab-popular-menu: #ffffff;
+  /* Input colors */
+  --color-input-bg: #ffffff;
+  --color-input-text: #000000;
+
+  /* Content colors */
+  --color-content-bg: #ffffff;
+  --color-content-title: #000000;
+
+  /* Border colors */
+  --color-border-layout: #00000033;
+  --color-border-content: #00000019;
+
+  /* Button colors */
+  --color-btn-interact: #e4e8ec;
+  --color-btn-join: #0a449b;
+  --color-btn-post: #f3f3f3;
+  --color-btn-post-text: #e4e8ec;
+  --color-btn-detail-post-popup: #34486e;
+  --color-btn-detail-post-bg: #dee9f6;
+
+  /* Notification colors */
+  --color-notif-bg: #eef1f3;
+
+  /* Brand colors */
+  --color-brand-orange: #ff6b35;
+  --color-brand-yellow: #ffbf0b;
+  --color-neutral-background: #ffffff;
+  --color-global-brand-orangered: #ff6b35;
+}
+
+.dark {
+  /* Layout colors */
+  --color-layout-bg: #0e1113;
+  --color-main-bg: #000000;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #b8c4cd;
+  --color-text-time: #87939b;
+  --color-text-user: #b8c4cd;
+  --color-text-tab: #748791;
+  --color-text-sidebar: #dbe4e9;
+  --color-text-sidebar-active: #ffffff;
+  --color-text-icon: #ffffff;
+  --color-text-search: #b7cad4;
+  --color-text-search-user: #8ba2ad;
+  --color-bg-detail-post: #09131c;
+  --color-text-detail-post: #6396c1;
+  --color-text-detail-post-title: #a4c6e8;
+  --color-bg-detail-post-popup: #03080e;
+  --color-bg-user-detail: #000000;
+  --color-text-user-detail: #eef1f3;
+  /* Tab colors */
+  --color-tab-hover: #181c1f;
+  --color-tab-active: #2a3236;
+  --color-tab-hover-dark: #2a3236;
+  --color-tab-popular: #000000;
+  --color-tab-popular-menu: #181c1f;
+  /* Input colors */
+  --color-input-bg: #0e1113;
+  --color-input-text: #ffffff;
+
+  /* Content colors */
+  --color-content-bg: #0e1113;
+  --color-content-title: #ffffff;
+
+  /* Border colors */
+  --color-border-layout: #ffffff33;
+  --color-border-content: #ffffff19;
+
+  /* Button colors */
+  --color-btn-interact: #222629;
+  --color-btn-join: #115bca;
+  --color-btn-post: #191c1e;
+  --color-btn-post-text: #524f45;
+  --color-btn-detail-post-popup: #a4c6e8;
+  --color-btn-detail-post-bg: #162735;
+  /* Notification colors */
+  --color-notif-bg: #21272a;
+
+  /* Brand colors */
+  --color-neutral-background: #0e1113;
+}
+
+/* Custom utility classes */
+@layer utilities {
+  .bg-layout {
+    background-color: var(--color-layout-bg);
+  }
+
+  .bg-main {
+    background-color: var(--color-main-bg);
+  }
+
+  .bg-content {
+    background-color: var(--color-content-bg);
+  }
+
+  .bg-input {
+    background-color: var(--color-input-bg);
+  }
+
+  .bg-tab-hover {
+    background-color: var(--color-tab-hover);
+  }
+
+  .bg-tab-active {
+    background-color: var(--color-tab-active);
+  }
+
+  .bg-tab-hover-dark {
+    background-color: var(--color-tab-hover-dark);
+  }
+
+  .bg-tab-popular {
+    background-color: var(--color-tab-popular);
+  }
+
+  .bg-tab-popular-menu {
+    background-color: var(--color-tab-popular-menu);
+  }
+
+  .bg-btn-interact {
+    background-color: var(--color-btn-interact);
+  }
+
+  .bg-btn-join {
+    background-color: var(--color-btn-join);
+  }
+
+  .bg-btn-post {
+    background-color: var(--color-btn-post);
+  }
+
+  .bg-btn-post-text {
+    color: var(--color-btn-post-text);
+  }
+
+  .bg-notif {
+    background-color: var(--color-notif-bg);
+  }
+
+  .text-primary {
+    color: var(--color-text-primary);
+  }
+
+  .text-secondary {
+    color: var(--color-text-secondary);
+  }
+
+  .text-time {
+    color: var(--color-text-time);
+  }
+
+  .text-user {
+    color: var(--color-text-user);
+  }
+
+  .text-tab {
+    color: var(--color-text-tab);
+  }
+
+  .text-sidebar {
+    color: var(--color-text-sidebar);
+  }
+
+  .text-sidebar-active {
+    color: var(--color-text-sidebar-active);
+  }
+
+  .text-content-title {
+    color: var(--color-content-title);
+  }
+
+  .text-input {
+    color: var(--color-input-text);
+  }
+
+  .border-layout {
+    border-color: var(--color-border-layout);
+  }
+
+  .border-content {
+    border-color: var(--color-border-content);
+  }
+
+  /* Search input with gradient border */
+  .search-input-wrapper {
+    position: relative;
+    border: 1px solid transparent;
+    background: linear-gradient(
+          var(--color-neutral-background),
+          var(--color-neutral-background)
+        )
+        padding-box,
+      linear-gradient(90deg, var(--color-global-brand-orangered), #ffbf0b)
+        border-box;
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+  }
+
+  /* Remove shadow in dark mode */
+  .dark .search-input-wrapper {
+    box-shadow: none;
+  }
+
+  /* Responsive layout utilities */
+  .mobile-only {
+    @apply block md:hidden;
+  }
+
+  .desktop-only {
+    @apply hidden md:block;
+  }
+
+  /* Smooth transitions for mobile menu */
+  .mobile-menu-transition {
+    transition: transform 0.3s ease-in-out;
+  }
+
+  /* Custom scrollbar for main content */
+  .custom-scrollbar {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE, Edge cũ */
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: var(--color-border-layout);
+    border-radius: 3px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-text-secondary);
+  }
+  .bg-btn-hover-icon:hover {
+    background-color: var(--color-tab-hover-dark);
+  }
+  .text-icon {
+    color: var(--color-text-icon);
+  }
+
+  /* Theme switch (toggle) */
+  .theme-switch-track {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 46px; /* close to the sample image */
+    height: 26px;
+    background: linear-gradient(180deg, #eef2f4, #e3e9ec);
+    border-radius: 9999px;
+    padding: 3px;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .dark .theme-switch-track {
+    background: linear-gradient(180deg, #2a3236, #21272a);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+  }
+
+  .theme-switch-thumb {
+    position: relative;
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    background: #ffffff;
+    border-radius: 9999px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.04);
+    transform: translateX(0);
+    transition: transform 0.2s ease;
+  }
+
+  /* Checked state: move thumb to the right */
+  .theme-switch-input:checked + .theme-switch-track .theme-switch-thumb {
+    transform: translateX(20px);
+  }
+
+  /* Focus ring for accessibility */
+  .theme-switch-input:focus-visible + .theme-switch-track {
+    outline: 2px solid var(--color-tab-active);
+    outline-offset: 2px;
+  }
+  .text-search {
+    color: var(--color-text-search);
+  }
+  .text-search-user {
+    color: var(--color-text-search-user);
+  }
+  /* Swiper navigation buttons: circular dark bg, white arrow, centered */
+  .swiper-button-prev,
+  .swiper-button-next {
+    width: 40px;
+    height: 40px;
+    background: rgba(28, 31, 34, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .swiper-button-prev::after,
+  .swiper-button-next::after {
+    font-size: 16px !important; /* arrow size */
+    color: #ffffff; /* arrow color */
+    font-weight: 800;
+  }
+  /* position inside the media container */
+  .swiper-button-prev {
+    left: 12px;
+  }
+  .swiper-button-next {
+    right: 12px;
+  }
+  /* hover/focus/disabled states */
+  .swiper-button-prev:hover,
+  .swiper-button-next:hover {
+    background: rgba(28, 31, 34, 1);
+  }
+  .swiper-button-disabled {
+    opacity: 0.35 !important;
+    cursor: default;
+  }
+  .swiper-button-prev:focus-visible,
+  .swiper-button-next:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.4);
+    outline-offset: 2px;
+  }
+  /* hide on very small screens if needed */
+  @media (max-width: 480px) {
+    .swiper-button-prev,
+    .swiper-button-next {
+      width: 34px;
+      height: 34px;
+    }
+    .swiper-button-prev::after,
+    .swiper-button-next::after {
+      font-size: 18px;
+    }
+  }
+}
+
+/* Stronger override for Swiper navigation to match external design */
+@layer utilities {
+  .swiper .swiper-button-prev,
+  .swiper .swiper-button-next {
+    width: 40px !important;
+    height: 40px !important;
+    background: rgba(28, 31, 34, 0.9) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 9999px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35) !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    z-index: 10 !important;
+  }
+  .swiper .swiper-button-prev::after,
+  .swiper .swiper-button-next::after {
+    font-size: 16px !important;
+    color: #ffffff !important;
+    font-weight: 800 !important;
+  }
+  .swiper .swiper-button-prev {
+    left: 12px !important;
+  }
+  .swiper .swiper-button-next {
+    right: 12px !important;
+  }
+  .swiper .swiper-button-prev:hover,
+  .swiper .swiper-button-next:hover {
+    background: rgba(28, 31, 34, 1) !important;
+  }
+  .swiper .swiper-button-disabled {
+    opacity: 0.35 !important;
+    cursor: default !important;
+  }
+  .swiper .swiper-button-prev:focus-visible,
+  .swiper .swiper-button-next:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.4) !important;
+    outline-offset: 2px !important;
+  }
+  @media (max-width: 480px) {
+    .swiper .swiper-button-prev,
+    .swiper .swiper-button-next {
+      width: 34px !important;
+      height: 34px !important;
+    }
+    .swiper .swiper-button-prev::after,
+    .swiper .swiper-button-next::after {
+      font-size: 18px !important;
+    }
+  }
+}
+
+/* Explicit Swiper navigation styles (global) */
+.swiper-button-prev,
+.swiper-button-next {
+  width: 40px;
+  height: 40px;
+  background: rgba(28, 31, 34, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+}
+.swiper-button-prev::after,
+.swiper-button-next::after {
+  font-size: 16px;
+  color: #ffffff;
+  font-weight: 800;
+}
+.swiper-button-prev {
+  left: 12px;
+}
+.swiper-button-next {
+  right: 12px;
+}
+.swiper-button-disabled {
+  opacity: 0.35;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* Swiper variables override: make arrows white and smaller */
+.swiper {
+  --swiper-navigation-color: #ffffff; /* arrow color */
+  --swiper-navigation-size: 16px; /* arrow icon size */
+}
+
+/* Swiper navigation SVG icon adjustments */
+.swiper-button-prev::after,
+.swiper-button-next::after {
+  content: "" !important; /* restore default arrow glyph */
+}
+.swiper-button-prev .swiper-navigation-icon,
+.swiper-button-next .swiper-navigation-icon {
+  width: 18px !important; /* icon width */
+  height: 18px !important; /* icon height */
+  color: #ffffff !important; /* currentColor for path fill */
+  display: block;
+}
+
+/* ReactQuill theming to match text-input colors */
+.ql-toolbar.ql-snow,
+.ql-container.ql-snow {
+  background: var(--color-input-bg);
+  border-color: var(--color-border-content);
+}
+.ql-editor {
+  color: var(--color-input-text);
+}
+.ql-snow .ql-stroke {
+  stroke: var(--color-input-text);
+}
+.ql-snow .ql-fill,
+.ql-snow .ql-stroke.ql-fill {
+  fill: var(--color-input-text);
+}
+.ql-snow .ql-picker,
+.ql-snow .ql-picker-options {
+  color: var(--color-input-text);
+}
+
+.bg-detail-post {
+  background-color: var(--color-bg-detail-post);
+}
+.text-detail-post {
+  color: var(--color-text-detail-post);
+}
+.text-detail-post-title {
+  color: var(--color-text-detail-post-title);
+}
+.bg-detail-post-popup {
+  background-color: var(--color-bg-detail-post-popup);
+}
+.bg-btn-detail-post-popup {
+  background-color: var(--color-btn-detail-post-popup);
+}
+.bg-btn-detail-post-bg {
+  background-color: var(--color-btn-detail-post-bg);
+}
+.bg-user-detail {
+  background-color: var(--color-bg-user-detail);
+}
+.text-user-detail {
+  color: var(--color-text-user-detail);
+}
+.bg-user-detail-banner {
+  background: linear-gradient(0deg, #000 0%, rgba(0, 0, 0, 0) 111.72%), #0045ac;
+}

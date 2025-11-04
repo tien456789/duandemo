@@ -1,0 +1,50 @@
+### Upload API Tests
+
+### 1. Upload một file (hình ảnh)
+POST http://localhost:3000/api/v1/development/upload/single
+Authorization: Bearer {{authToken}}
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="file"; filename="test-image.jpg"
+Content-Type: image/jpeg
+
+< ./test-image.jpg
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+### 2. Upload nhiều files
+POST http://localhost:3000/api/v1/development/upload/multiple
+Authorization: Bearer {{authToken}}
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="files"; filename="image1.jpg"
+Content-Type: image/jpeg
+
+< ./image1.jpg
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="files"; filename="video1.mp4"
+Content-Type: video/mp4
+
+< ./video1.mp4
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+### 3. Lấy thông tin file
+GET http://localhost:3000/api/v1/development/upload/{{filename}}
+
+### 4. Xóa file
+DELETE http://localhost:3000/api/v1/development/upload/{{filename}}
+Authorization: Bearer {{authToken}}
+
+### 5. Tạo bài viết với media đã upload
+POST http://localhost:3000/api/v1/development/posts
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "title": "Bài viết với hình ảnh",
+  "content": "Đây là bài viết có kèm hình ảnh đã upload.",
+  "mediaUrl": "/uploads/{{filename}}",
+  "mediaType": "IMAGE",
+  "tags": ["test", "image"]
+}

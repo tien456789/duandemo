@@ -1,0 +1,32 @@
+### Test Search API
+
+@baseUrl = http://localhost:3000/api/v1/development
+
+### 1. Unified Search - Tìm tất cả (posts, groups, users)
+GET {{baseUrl}}/search?q=L&limit=5
+Content-Type: application/json
+
+### 2. Unified Search - Tìm với query khác
+GET {{baseUrl}}/search?q=React&limit=10
+Content-Type: application/json
+
+### 3. Search chỉ Posts
+GET {{baseUrl}}/search/posts?q=React&page=1&limit=20
+Content-Type: application/json
+
+### 4. Search chỉ Groups
+GET {{baseUrl}}/search/groups?q=JavaScript&page=1&limit=20
+Content-Type: application/json
+
+### 5. Search chỉ Users
+GET {{baseUrl}}/search/users?q=alice&page=1&limit=20
+Content-Type: application/json
+
+### 6. Search với từ khóa rỗng (sẽ trả về empty)
+GET {{baseUrl}}/search?q=&limit=5
+Content-Type: application/json
+
+### 7. Search với từ khóa tiếng Việt
+GET {{baseUrl}}/search?q=Python&limit=10
+Content-Type: application/json
+

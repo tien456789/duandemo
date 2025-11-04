@@ -1,0 +1,404 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         String   @id @default(uuid())
+  email      String   @unique @db.VarChar(255)
+  username   String   @unique @db.VarChar(50)
+  password   String   @db.VarChar(255)
+  firstName  String   @db.VarChar(100)
+  lastName   String   @db.VarChar(100)
+  phone      String?  @db.VarChar(20)
+  avatar     String?  @db.VarChar(500)
+  banner     String?  @db.VarChar(500)
+  bio        String?  @db.Text
+  reputation Int      @default(0) // Điểm uy tín
+  isVerified Boolean  @default(false)
+  isActive   Boolean  @default(true)
+  role       Role     @default(USER)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  // Relations
+  posts                Post[]
+  comments             Comment[]
+  votes                Vote[]
+  follows              Follow[]           @relation("UserFollows")
+  followers            Follow[]           @relation("UserFollowers")
+  notifications        Notification[]
+  savedPosts           SavedPost[]
+  postViews            PostView[]
+  profileViewsMade     UserProfileView[]  @relation("UserProfileViewViewer")
+  profileViewsReceived UserProfileView[]  @relation("UserProfileViewViewed")
+  groupsCreated        Group[]            @relation("GroupCreator")
+  groupMemberships     GroupMember[]
+  mediaFiles           MediaFile[]
+  chatRoomsCreated     ChatRoom[]         @relation("ChatRoomCreator")
+  chatMemberships      ChatMember[]
+  messagesSent         Message[]
+  verificationCodes    VerificationCode[]
+
+  @@map("users")
+}
+
+model Group {
+  id          String   @id @default(uuid())
+  name        String   @db.VarChar(255)
+  description String?  @db.Text
+  avatar      String?  @db.VarChar(500)
+  banner      String?  @db.VarChar(500)
+  isPublic    Boolean  @default(true)
+  weeklyViews Int      @default(0)
+  creatorId   String   @db.VarChar(36)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  creator User          @relation("GroupCreator", fields: [creatorId], references: [id], onDelete: Cascade)
+  members GroupMember[]
+  posts   Post[]
+
+  @@index([creatorId])
+  @@map("groups")
+}
+
+model GroupMember {
+  id       String    @id @default(uuid())
+  userId   String    @db.VarChar(36)
+  groupId  String    @db.VarChar(36)
+  role     GroupRole @default(MEMBER)
+  joinedAt DateTime  @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  group Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, groupId])
+  @@index([groupId])
+  @@map("group_members")
+}
+
+model Post {
+  id            String   @id @default(uuid())
+  title         String   @db.VarChar(500)
+  content       String?  @db.Text
+  url           String?  @db.VarChar(1000)
+  isPublished   Boolean  @default(true)
+  isDeleted     Boolean  @default(false)
+  viewCount     Int      @default(0)
+  commentCount  Int      @default(0)
+  upvoteCount   Int      @default(0)
+  downvoteCount Int      @default(0)
+  hotScore      Float    @default(0)
+  risingScore   Float    @default(0)
+  authorId      String   @db.VarChar(36)
+  groupId       String?  @db.VarChar(36)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  author   User        @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  group    Group?      @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  comments Comment[]
+  votes    Vote[]      @relation("PostVotes")
+  media    PostMedia[]
+  savedBy  SavedPost[]
+  views    PostView[]
+  tags     PostTag[]
+
+  @@index([authorId])
+  @@index([groupId])
+  @@index([hotScore])
+  @@index([risingScore])
+  @@index([createdAt])
+  @@map("posts")
+}
+
+model PostMedia {
+  id        String    @id @default(uuid())
+  postId    String    @db.VarChar(36)
+  url       String    @db.VarChar(500)
+  mediaType MediaType
+  order     Int       @default(0)
+  createdAt DateTime  @default(now())
+
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@index([postId])
+  @@map("post_media")
+}
+
+model Comment {
+  id            String   @id @default(uuid())
+  content       String   @db.Text
+  isDeleted     Boolean  @default(false)
+  upvoteCount   Int      @default(0)
+  downvoteCount Int      @default(0)
+  authorId      String   @db.VarChar(36)
+  postId        String   @db.VarChar(36)
+  parentId      String?  @db.VarChar(36)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  author  User           @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  post    Post           @relation(fields: [postId], references: [id], onDelete: Cascade)
+  parent  Comment?       @relation("CommentReplies", fields: [parentId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  replies Comment[]      @relation("CommentReplies")
+  votes   Vote[]         @relation("CommentVotes")
+  media   CommentMedia[]
+
+  @@index([authorId])
+  @@index([postId])
+  @@index([parentId])
+  @@map("comments")
+}
+
+model CommentMedia {
+  id        String    @id @default(uuid())
+  commentId String    @db.VarChar(36)
+  url       String    @db.VarChar(500)
+  mediaType MediaType
+  createdAt DateTime  @default(now())
+
+  comment Comment @relation(fields: [commentId], references: [id], onDelete: Cascade)
+
+  @@index([commentId])
+  @@map("comment_media")
+}
+
+model Vote {
+  id        String   @id @default(uuid())
+  type      VoteType
+  userId    String   @db.VarChar(36)
+  postId    String?  @db.VarChar(36)
+  commentId String?  @db.VarChar(36)
+  createdAt DateTime @default(now())
+
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  post    Post?    @relation("PostVotes", fields: [postId], references: [id], onDelete: Cascade)
+  comment Comment? @relation("CommentVotes", fields: [commentId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, postId])
+  @@unique([userId, commentId])
+  @@index([postId])
+  @@index([commentId])
+  @@map("votes")
+}
+
+model SavedPost {
+  id        String   @id @default(uuid())
+  userId    String   @db.VarChar(36)
+  postId    String   @db.VarChar(36)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, postId])
+  @@index([postId])
+  @@map("saved_posts")
+}
+
+model PostView {
+  id       String   @id @default(uuid())
+  userId   String   @db.VarChar(36)
+  postId   String   @db.VarChar(36)
+  viewedAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([postId])
+  @@index([viewedAt])
+  @@map("post_views")
+}
+
+model UserProfileView {
+  id           String   @id @default(uuid())
+  viewerId     String   @db.VarChar(36)
+  viewedUserId String   @db.VarChar(36)
+  viewedAt     DateTime @default(now())
+
+  viewer     User @relation("UserProfileViewViewer", fields: [viewerId], references: [id], onDelete: Cascade)
+  viewedUser User @relation("UserProfileViewViewed", fields: [viewedUserId], references: [id], onDelete: Cascade)
+
+  @@index([viewerId])
+  @@index([viewedUserId])
+  @@index([viewedAt])
+  @@map("user_profile_views")
+}
+
+model Follow {
+  id          String   @id @default(uuid())
+  followerId  String   @db.VarChar(36)
+  followingId String   @db.VarChar(36)
+  createdAt   DateTime @default(now())
+
+  follower  User @relation("UserFollows", fields: [followerId], references: [id], onDelete: Cascade)
+  following User @relation("UserFollowers", fields: [followingId], references: [id], onDelete: Cascade)
+
+  @@unique([followerId, followingId])
+  @@index([followingId])
+  @@map("follows")
+}
+
+model Tag {
+  id        String   @id @default(uuid())
+  name      String   @unique @db.VarChar(50)
+  createdAt DateTime @default(now())
+
+  posts PostTag[]
+
+  @@map("tags")
+}
+
+model PostTag {
+  id     String @id @default(uuid())
+  postId String @db.VarChar(36)
+  tagId  String @db.VarChar(36)
+
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+  tag  Tag  @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@unique([postId, tagId])
+  @@index([tagId])
+  @@map("post_tags")
+}
+
+model Notification {
+  id        String           @id @default(uuid())
+  type      NotificationType
+  title     String           @db.VarChar(255)
+  message   String           @db.Text
+  isRead    Boolean          @default(false)
+  data      Json?
+  userId    String           @db.VarChar(36)
+  createdAt DateTime         @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([isRead])
+  @@map("notifications")
+}
+
+model ChatRoom {
+  id        String   @id @default(uuid())
+  name      String?  @db.VarChar(255)
+  isGroup   Boolean  @default(false)
+  creatorId String   @db.VarChar(36)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  creator  User         @relation("ChatRoomCreator", fields: [creatorId], references: [id], onDelete: Cascade)
+  members  ChatMember[]
+  messages Message[]
+
+  @@index([creatorId])
+  @@map("chat_rooms")
+}
+
+model ChatMember {
+  id         String   @id @default(uuid())
+  userId     String   @db.VarChar(36)
+  chatRoomId String   @db.VarChar(36)
+  joinedAt   DateTime @default(now())
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  chatRoom ChatRoom @relation(fields: [chatRoomId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, chatRoomId])
+  @@index([chatRoomId])
+  @@map("chat_members")
+}
+
+model Message {
+  id         String   @id @default(uuid())
+  content    String   @db.Text
+  senderId   String   @db.VarChar(36)
+  chatRoomId String   @db.VarChar(36)
+  createdAt  DateTime @default(now())
+
+  sender   User     @relation(fields: [senderId], references: [id], onDelete: Cascade)
+  chatRoom ChatRoom @relation(fields: [chatRoomId], references: [id], onDelete: Cascade)
+
+  @@index([senderId])
+  @@index([chatRoomId])
+  @@map("messages")
+}
+
+model VerificationCode {
+  id        String           @id @default(uuid())
+  code      String           @db.VarChar(10)
+  type      VerificationType
+  userId    String           @db.VarChar(36)
+  expiresAt DateTime
+  isUsed    Boolean          @default(false)
+  createdAt DateTime         @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([code])
+  @@map("verification_codes")
+}
+
+model MediaFile {
+  id           String    @id @default(uuid())
+  filename     String    @unique @db.VarChar(255)
+  originalname String    @db.VarChar(255)
+  mimetype     String    @db.VarChar(100)
+  size         BigInt
+  path         String    @db.VarChar(500)
+  mediaType    MediaType
+  userId       String?   @db.VarChar(36)
+  createdAt    DateTime  @default(now())
+
+  user User? @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@map("media_files")
+}
+
+enum Role {
+  USER
+  MODERATOR
+  ADMIN
+}
+
+enum GroupRole {
+  ADMIN
+  MODERATOR
+  MEMBER
+}
+
+enum MediaType {
+  IMAGE
+  VIDEO
+  AUDIO
+}
+
+enum NotificationType {
+  NEW_POST
+  NEW_COMMENT
+  VOTE
+  FOLLOW
+  GROUP_POST
+  MENTION
+  SYSTEM
+}
+
+enum VoteType {
+  UPVOTE
+  DOWNVOTE
+}
+
+enum VerificationType {
+  EMAIL_CHANGE
+  PASSWORD_RESET
+  EMAIL_VERIFICATION
+}
